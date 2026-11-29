@@ -5,6 +5,7 @@ import io.github.thebusybiscuit.slimefun4.core.handlers.ToolUseHandler;
 import io.github.thebusybiscuit.slimefun4.implementation.SlimefunItems;
 import io.github.thebusybiscuit.slimefun4.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun4.implementation.items.SimpleSlimefunItem;
+import me.mrCookieSlime.Slimefun.api.BlockStorage;
 import me.sfiguz7.extratools.lists.ETItems;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -26,6 +27,13 @@ public class Hammer extends SimpleSlimefunItem<ToolUseHandler> {
             if (Slimefun.getPermissionsService().hasPermission(e.getPlayer(), Hammer.this)) {
 
                 Block b = e.getBlock();
+
+                // Never replace the drops of Slimefun blocks: setDropItems(false) makes Slimefun
+                // discard its whole drop list, i.e. the machine item itself would be lost.
+                if (BlockStorage.hasBlockInfo(b)) {
+                    return;
+                }
+
                 ItemStack drop = getDrop(b);
 
                 if (drop != null) {
